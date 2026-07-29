@@ -1,0 +1,50 @@
+<t t-name="TTNConfigPage">
+
+<div class="ei-page-wrapper">
+
+    <div class="ei-card">
+
+        <h2>Configuration TTN</h2>
+
+        <p>
+        Configurez votre connexion à la plateforme TTN.
+        </p>
+
+        <div class="ei-form-group">
+
+            <label>Environnement</label>
+
+            <select class="form-control">
+                <option>Sandbox</option>
+                <option>Production</option>
+            </select>
+
+        </div>
+
+        <div class="ei-form-group">
+
+            <label>Client ID</label>
+
+            <input type="text" class="form-control"/>
+
+        </div>
+
+        <div class="ei-form-group">
+
+            <label>Client Secret</label>
+
+            <input type="text" class="form-control"/>
+
+        </div>
+
+        <button class="ei-primary-btn">
+
+            Tester connexion
+
+        </button>
+
+    </div>
+
+</div>
+
+</t>

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- ========================= -->
+    <!-- ACTIONS -->
+    <!-- ========================= -->
+
+    <record id="action_erp_tn_customers" model="ir.actions.act_window">
+        <field name="name">Clients</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('customer_rank','>',0)]</field>
+    </record>
+
+    <record id="action_erp_tn_suppliers" model="ir.actions.act_window">
+        <field name="name">Fournisseurs</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('supplier_rank','>',0)]</field>
+    </record>
+
+    <record id="action_electronic_invoice_app" model="ir.actions.client">
+        <field name="name">Facture électronique</field>
+        <field name="tag">electronic_invoice_app</field>
+    </record>
+
+    <!-- ========================= -->
+    <!-- MENU PRINCIPAL -->
+    <!-- ========================= -->
+
+    <menuitem id="menu_erp_tn_root"
+              name="Electronic Invoice TN"
+              sequence="1"/>
+
+    <!-- ========================= -->
+    <!-- TABLEAU DE BORD -->
+    <!-- ========================= -->
+
+    <menuitem id="menu_dashboard_root"
+            name="Tableau de bord"
+            parent="menu_erp_tn_root"
+            sequence="0"/>
+
+    <menuitem id="menu_landing_home"
+            name="Accueil"
+            parent="menu_dashboard_root"
+            action="action_landing_home"
+            sequence="0"/>
+
+    <menuitem id="menu_bid_dashboard"
+            name="Dashboard de vente"
+            parent="menu_dashboard_root"
+            action="electronic_invoice_tn.action_bid_dashboard"
+            sequence="1"/>
+
+    <menuitem id="menu_einvoice_dashboard"
+            name="Dashboard E-Facturation"
+            parent="menu_dashboard_root"
+            action="action_einvoice_dashboard"
+            sequence="2"/>
+
+    <menuitem id="menu_accounting_bilan_dashboard"
+            name="Bilan Comptable"
+            parent="menu_dashboard_root"
+            action="action_accounting_bilan_dashboard_v2"
+            sequence="3"/>
+
+    <menuitem id="menu_purchase_dashboard"
+            name="Dashboard d'achat"
+            parent="menu_dashboard_root"
+            action="electronic_invoice_tn.action_purchase_dashboard"
+            sequence="4"/>
+
+    <!-- ========================= -->
+    <!-- VENTE -->
+    <!-- ========================= -->
+
+    <menuitem id="menu_erp_tn_sale"
+              name="Vente"
+              parent="menu_erp_tn_root"
+              sequence="1"/>
+
+    <menuitem id="menu_erp_tn_sale_quotation"
+              name="Devis"
+              parent="menu_erp_tn_sale"
+              action="sale.action_quotations"/>
+
+    <menuitem id="menu_erp_tn_sale_orders"
+              name="Commandes client"
+              parent="menu_erp_tn_sale"
+              action="sale.action_orders"/>
+
+    <menuitem id="menu_erp_tn_customers"
+              name="Clients"
+              parent="menu_erp_tn_sale"
+              action="action_erp_tn_customers"/>
+
+    <!-- ========================= -->
+    <!-- FACTURATION -->
+    <!-- ========================= -->
+
+    <menuitem id="menu_erp_tn_account"
+              name="Facturation"
+              parent="menu_erp_tn_root"
+              sequence="2"/>
+
+    <menuitem id="menu_erp_tn_customer_invoice"
+              name="Factures clients"
+              parent="menu_erp_tn_account"
+              action="account.action_move_out_invoice_type"/>
+
+    <menuitem id="menu_erp_tn_vendor_bill"
+              name="Factures fournisseurs"
+              parent="menu_erp_tn_account"
+              action="account.action_move_in_invoice_type"/>
+
+
+    <menuitem id="menu_erp_tn_electronic_invoice_app"
+              name="Facture électronique"
+              parent="menu_erp_tn_account"
+              action="action_electronic_invoice_app"/>
+
+
+    <menuitem id="menu_einvoice_history"
+                name="Historique E-Factures"
+                parent="menu_erp_tn_account"
+                action="action_einvoice_history"
+                sequence="21"/>
+
+    <!-- ========================= -->
+    <!-- ACHATS -->
+    <!-- ========================= -->
+
+    <menuitem id="menu_erp_tn_purchase"
+              name="Achats"
+              parent="menu_erp_tn_root"
+              sequence="3"/>
+
+    <menuitem id="menu_erp_tn_purchase_orders"
+              name="Commandes fournisseurs"
+              parent="menu_erp_tn_purchase"
+              action="purchase.purchase_rfq"/>
+
+    <menuitem id="menu_erp_tn_suppliers"
+              name="Fournisseurs"
+              parent="menu_erp_tn_purchase"
+              action="action_erp_tn_suppliers"/>
+
+    <!-- ========================= -->
+    <!-- REPORTING COMPTABLE OCA -->
+    <!-- ========================= -->
+
+    <menuitem id="menu_accounting_reporting_root"
+              name="Reporting Comptable"
+              parent="base.menu_administration"
+              sequence="50"/>
+
+    <menuitem id="menu_trial_balance"
+              name="Balance Générale"
+              parent="menu_accounting_reporting_root"
+              action="account_financial_report.action_trial_balance_wizard"
+              sequence="1"/>
+
+    <menuitem id="menu_general_ledger"
+              name="Grand Livre"
+              parent="menu_accounting_reporting_root"
+              action="account_financial_report.action_general_ledger_wizard"
+              sequence="2"/>
+
+    <!-- ========================= -->
+    <!-- RETENUES A LA SOURCE -->
+    <!-- ========================= -->
+
+    <menuitem id="menu_withholding_certificates"
+              name="Certificats Retenue à la Source"
+              parent="menu_erp_tn_account"
+              action="action_withholding_certificate"
+              sequence="50"/>
+</odoo>

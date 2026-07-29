@@ -1,0 +1,38 @@
+<t t-name="SystemStatusPage">
+
+<div class="ei-page-wrapper">
+
+<div class="ei-card">
+
+<h2>Statut de la plateforme</h2>
+
+<ul class="ei-status-list">
+
+<li>
+
+Signature électronique
+<span class="status-ok">✔ Active</span>
+
+</li>
+
+<li>
+
+Connexion TTN
+<span class="status-ok">✔ Connectée</span>
+
+</li>
+
+<li>
+
+Certificat
+<span class="status-ok">✔ Valide</span>
+
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</t>

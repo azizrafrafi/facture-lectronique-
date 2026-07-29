@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_withholding_certificate_tree" model="ir.ui.view">
+        <field name="name">withholding.certificate.tree</field>
+        <field name="model">withholding.certificate</field>
+        <field name="arch" type="xml">
+            <list string="Certificats de retenue à la source">
+                <field name="name"/>
+                <field name="payment_date"/>
+                <field name="declarant_matricule"/>
+                <field name="beneficiary_name"/>
+                <field name="amount_ttc"/>
+                <field name="amount_rs"/>
+                <field name="amount_net"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_withholding_certificate_form" model="ir.ui.view">
+        <field name="name">withholding.certificate.form</field>
+        <field name="model">withholding.certificate</field>
+        <field name="arch" type="xml">
+            <form string="Certificat de retenue à la source" class="ei-wht-form">
+                <header>
+                    <button name="action_preview_certificate" type="object" string="Prévisualiser" class="btn-primary"/>
+                    <button name="action_download_xml" type="object" string="Télécharger" class="btn-secondary"/>
+                </header>
+
+                <sheet>
+                    <group string="Informations de la facture" col="2">
+                        <group>
+                            <field name="invoice_id"/>
+                            <field name="payment_date" string="Date facturation"/>
+                            <field name="invoice_number" string="Numéro de la facture"/>
+                            <field name="invoice_year" string="Année facturation"/>
+                        </group>
+                        <group>
+                            <field name="amount_ht" string="Montant TTC"/>
+                            <field name="rs_rate_option" string="Taux de la retenue"/>
+                            <field name="rs_rate" invisible="1"/>
+                            <field name="tva_rate" string="Taux TVA"/>
+                        </group>
+                    </group>
+
+                    <group col="2">
+                        <group string="Informations de l'entreprise">
+                            <field name="declarant_name" string="Raison sociale"/>
+                            <field name="declarant_matricule" string="Matricule fiscale / Identifiant unique"/>
+                            <field name="declarant_category"/>
+                        </group>
+                        <group string="Informations du client">
+                            <field name="beneficiary_type" string="Type client" widget="radio" options="{'horizontal': true}"/>
+
+                            <field name="beneficiary_name" string="Raison sociale" invisible="beneficiary_type != 'matricule'"/>
+                            <field name="beneficiary_name" string="Nom prénom" invisible="beneficiary_type != 'cin'"/>
+                            <field name="beneficiary_address" string="Adresse"/>
+
+                            <field name="beneficiary_matricule" string="Matricule fiscale / Identifiant unique" invisible="beneficiary_type != 'matricule'"/>
+                            <field name="beneficiary_cin" string="Numéro CIN / carte séjour" invisible="beneficiary_type != 'cin'"/>
+
+                            <field name="beneficiary_birthdate" string="Date naissance" invisible="beneficiary_type != 'cin'"/>
+                            <field name="beneficiary_email"/>
+                            <field name="beneficiary_phone"/>
+
+                            <field name="beneficiary_resident" invisible="1"/>
+                            <field name="beneficiary_category" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Montants calculés" col="2">
+                        <group>
+                            <field name="amount_tva" readonly="1"/>
+                            <field name="amount_ttc" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="amount_rs" readonly="1"/>
+                            <field name="amount_net" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Fichier XML généré">
+                        <field name="xml_filename" readonly="1"/>
+                        <field name="xml_file" filename="xml_filename" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_withholding_certificate" model="ir.actions.act_window">
+        <field name="name">Certificats Retenue à la Source</field>
+        <field name="res_model">withholding.certificate</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

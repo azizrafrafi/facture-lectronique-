@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="CachetEnterprisePage">
+
+<div class="cachet-wrapper">
+
+<div class="cachet-card">
+
+<h2>Activation Cachet électronique Enterprise-ID</h2>
+
+<p>
+Suivez les étapes pour activer la signature électronique entreprise.
+</p>
+
+<!-- STEP 1 -->
+<t t-if="state.cachetStep === 1">
+
+<h3>Étape 1 : Informations entreprise</h3>
+
+<input placeholder="Raison sociale" class="form-control"/>
+<input placeholder="Matricule fiscal" class="form-control"/>
+<input placeholder="Registre de commerce" class="form-control"/>
+<input placeholder="Adresse" class="form-control"/>
+<input placeholder="Email entreprise" class="form-control"/>
+<input placeholder="Téléphone" class="form-control"/>
+
+<br/>
+
+<button class="ei-primary-btn"
+        t-on-click="nextCachet">
+Continuer →
+</button>
+
+</t>
+
+<!-- STEP 2 -->
+<t t-if="state.cachetStep === 2">
+
+<h3>Étape 2 : Documents entreprise</h3>
+
+<p>Veuillez uploader les documents requis.</p>
+
+<input type="file"/>
+<input type="file"/>
+<input type="file"/>
+
+<br/>
+
+<button class="ei-primary-btn"
+        t-on-click="nextCachet">
+Continuer →
+</button>
+
+</t>
+
+<!-- STEP 3 -->
+<t t-if="state.cachetStep === 3">
+
+<h3>Étape 3 : Demande TunTrust</h3>
+
+<p>
+Envoyez votre dossier à TunTrust pour validation.
+</p>
+
+<button class="ei-primary-btn"
+        t-on-click="nextCachet">
+J'ai envoyé la demande →
+</button>
+
+</t>
+
+<!-- STEP 4 -->
+<t t-if="state.cachetStep === 4">
+
+<h3>Étape 4 : Upload certificat</h3>
+
+<input type="file" placeholder="Certificat"/>
+<input placeholder="Mot de passe certificat"/>
+
+<br/>
+
+<button class="ei-primary-btn"
+        t-on-click="nextCachet">
+Continuer →
+</button>
+
+</t>
+
+<!-- STEP 5 -->
+<t t-if="state.cachetStep === 5">
+
+<h3>Étape 5 : Test signature</h3>
+
+<p>Tester la signature entreprise.</p>
+
+<button class="ei-primary-btn"
+        t-on-click="nextCachet">
+Tester signature →
+</button>
+
+</t>
+
+<!-- STEP 6 -->
+<t t-if="state.cachetStep === 6">
+
+<h3>Activation terminée</h3>
+
+<p>
+Votre cachet électronique entreprise est prêt.
+</p>
+
+<button class="ei-primary-btn"
+        t-on-click="goToStep2">
+Continuer vers TTN →
+</button>
+
+</t>
+
+</div>
+
+</div>
+
+</t>
+
+</templates>

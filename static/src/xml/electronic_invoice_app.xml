@@ -1,0 +1,670 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ElectronicInvoiceAppTemplate">
+        <div class="ei-wrapper">
+
+            <!-- Notification -->
+            <t t-if="state.notification">
+                <div t-att-class="'ei-alert ei-alert-' + state.notification.type">
+                    <span><t t-esc="state.notification.message"/></span>
+                    <button t-on-click="clearNotification">×</button>
+                </div>
+            </t>
+
+            <!-- HOME -->
+            <t t-if="state.page === 'home'">
+                <div class="ei-hero">
+                    <div class="ei-left">
+                        <div class="ei-badge">Facturation électronique – Tunisie</div>
+                        <h1>Facturez en toute tranquillité</h1>
+                        <p>
+                            Activez votre signature électronique, préparez votre dossier TTN
+                            et finalisez votre environnement de facturation dans un parcours guidé.
+                        </p>
+
+                        
+
+                        <button class="ei-btn-primary" t-on-click="goToSteps">
+                            Démarrer en toute sérénité
+                        </button>
+                    </div>
+
+                    <div class="ei-right">
+                        <div class="ei-step-card">
+                            <div class="ei-step-header">
+                                <span class="ei-number">01</span>
+                            </div>
+                            <h4>Obtenir la signature électronique</h4>
+                        </div>
+
+                        <div class="ei-step-card">
+                            <div class="ei-step-header">
+                                <span class="ei-number">02</span>
+                            </div>
+                            <h4>Préparer et demander l’environnement TTN</h4>
+                        </div>
+
+                        <div class="ei-step-card">
+                            <div class="ei-step-header">
+                                <span class="ei-number">03</span>
+                            </div>
+                            <h4>Activer et tester la facture électronique</h4>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+            <!-- STEPS -->
+            <t t-if="state.page === 'steps'">
+                <div class="ei-page">
+                    <div class="ei-centered-container">
+
+                        <div class="ei-top-steps">
+                            <div t-on-click="goToStep1"
+                                 t-att-class="['ei-step-top', state.currentStep === 1 ? 'active' : '', state.completedSteps.includes(1) ? 'completed' : ''].join(' ')">
+                                <span><t t-esc="state.completedSteps.includes(1) ? '✔' : '01'"/></span>
+                                Obtenir la signature électronique
+                            </div>
+
+                            <div t-on-click="goToStep2"
+                                 t-att-class="['ei-step-top', state.currentStep === 2 ? 'active' : '', state.completedSteps.includes(2) ? 'completed' : ''].join(' ')">
+                                <span><t t-esc="state.completedSteps.includes(2) ? '✔' : '02'"/></span>
+                                Signature test et production
+                            </div>
+
+                            <div t-on-click="goToStep3"
+                                 t-att-class="['ei-step-top', state.currentStep === 3 ? 'active' : '', state.completedSteps.includes(3) ? 'completed' : ''].join(' ')">
+                                <span><t t-esc="state.completedSteps.includes(3) ? '✔' : '03'"/></span>
+                                Activation finale
+                            </div>
+                        </div>
+
+                        <div class="ei-main-box">
+
+                            <!-- STEP 1 -->
+                            <t t-if="state.currentStep === 1">
+                                <div class="ei-left-section">
+                                    <div class="ei-brand-row">
+                                        <span class="ei-back" t-on-click="goToHome">←</span>
+                                        
+                                    </div>
+
+                                    <h2>Activez votre signature électronique</h2>
+                                    <p class="ei-subtitle">
+                                        Choisissez le mode de signature le plus adapté à votre usage.
+                                    </p>
+
+                                    <div class="ei-mode-tabs">
+                                        <div t-on-click="setDigigo"
+                                             t-att-class="state.activeMode === 'digigo' ? 'ei-mode active' : 'ei-mode'">DigiGo</div>
+                                        <div t-on-click="setCachet"
+                                             t-att-class="state.activeMode === 'cachet' ? 'ei-mode active' : 'ei-mode'">Cachet Entreprise</div>
+                                        <div t-on-click="setUsb"
+                                             t-att-class="state.activeMode === 'usb' ? 'ei-mode active' : 'ei-mode'">Certificat USB</div>
+                                    </div>
+
+                                    <div class="ei-info-box" t-if="state.activeMode === 'digigo'">
+                                        <ul>
+                                            <li>Signature par OTP / validation à distance</li>
+                                            <li>Adaptée à un utilisateur unique</li>
+                                            <li>Parcours guidé simple</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="ei-info-box" t-if="state.activeMode === 'cachet'">
+                                        <ul>
+                                            <li>Signature entreprise</li>
+                                            <li>Compatible production</li>
+                                            <li>Convient aux flux professionnels</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="ei-info-box" t-if="state.activeMode === 'usb'">
+                                        <ul>
+                                            <li>Certificat sur support physique</li>
+                                            <li>Usage local sur poste défini</li>
+                                            <li>Prévoir installation poste et pilote</li>
+                                        </ul>
+                                    </div>
+
+                                    <button class="ei-primary-btn" t-on-click="handleSignature">
+                                        Procéder à l'obtention →
+                                    </button>
+                                </div>
+                            </t>
+
+                            <!-- STEP 2 -->
+                            <t t-if="state.currentStep === 2">
+                                <t t-if="state.ttnStatus === null">
+                                    <div class="ei-step2-intro">
+                                        <h2>Où en êtes-vous avec la TTN ?</h2>
+                                        <p class="ei-step2-subtitle">
+                                            Indiquez votre situation pour afficher le bon parcours.
+                                        </p>
+
+                                        <div class="ei-step2-question-card">
+                                            <p class="ei-question-text">
+                                                Avez-vous déjà soumis votre dossier auprès de la TTN ?
+                                            </p>
+                                            <div class="ei-question-actions">
+                                                <button class="ei-primary-btn"
+                                                        t-on-click="() => { setTtnNotSubmitted(); }">
+                                                    Non, pas encore
+                                                </button>
+                                                <button class="ei-primary-btn"
+                                                        t-on-click="() => { setTtnSubmitted(); completeStep2(); }">
+                                                    Oui, c'est fait déjà
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+
+                                <t t-if="state.ttnStatus === 'not_submitted'">
+                                    <div class="ei-step2-wrapper">
+                                        <div class="ei-step2-grid">
+                                            <div class="ei-card">
+                                                <h3>Étapes à suivre</h3>
+                                                <ol class="ei-steps-list">
+                                                    <li>Préparer les informations requises</li>
+                                                    <li>Envoyer l’email officiel à la TTN</li>
+                                                    <li>Attendre la confirmation</li>
+                                                    <li>Activer les environnements test et production</li>
+                                                </ol>
+                                                <button class="ei-primary-btn" t-on-click="downloadTtnFiles">
+                                                    Télécharger dossier d'abonnement
+                                                </button>
+                                            </div>
+
+                                            <div class="ei-card">
+                                                <h3>Demande d’environnement TTN</h3>
+                                                <p>Utilisez les modèles d’emails pour préparer votre demande.</p>
+                                                <div class="ei-btn-group">
+                                                    <button class="ei-secondary-btn" t-on-click="openEmailTestModal">
+                                                        Modèle email Test
+                                                    </button>
+                                                    <button class="ei-secondary-btn" t-on-click="openEmailProdModal">
+                                                        Modèle email Production
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="ei-bottom-banner">
+                                            <div>
+                                                <strong>Dossier prêt ou déjà envoyé ?</strong>
+                                                <p>Passez à l’activation finale.</p>
+                                            </div>
+                                            <button class="ei-primary-btn"
+                                                    t-on-click="() => { completeStep2(); goToStep3(); }">
+                                                Introduire mes accès →
+                                            </button>
+                                        </div>
+                                    </div>
+                                </t>
+
+                                <t t-if="state.ttnStatus === 'submitted'">
+                                    <div class="ei-step2-wrapper">
+                                        <div class="ei-card">
+                                            <h3>Dossier TTN déjà soumis</h3>
+                                            <p>
+                                                Vous pouvez passer directement à la configuration de vos accès.
+                                            </p>
+                                            <button class="ei-primary-btn"
+                                                    t-on-click="goToStep3">
+                                                Continuer vers activation finale →
+                                            </button>
+                                        </div>
+                                    </div>
+                                </t>
+                            </t>
+
+                            <!-- STEP 3 -->
+                            <t t-if="state.currentStep === 3">
+                                <div class="ei-final-setup">
+                                    <h2>Activation finale</h2>
+                                    <p>Configurez votre environnement et lancez vos tests de simulation.</p>
+
+                                    <div class="ei-final-actions">
+                                        <button class="ei-primary-btn" t-on-click="openTTNConfig">Configurer TTN</button>
+                                        <button class="ei-primary-btn" t-on-click="openFatooraConfig">Configurer El Fatoora</button>
+                                        <button class="ei-primary-btn" t-on-click="openSystemStatus">Voir statut système</button>
+                                        <button class="ei-primary-btn" t-on-click="openInvoiceTest">Tester facture</button>
+                                        <button class="ei-primary-btn" t-on-click="openSummary">Résumé global</button>
+                                        <button class="ei-primary-btn" t-on-click="openHistory">Historique</button>
+                                    </div>
+
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+            <!-- DIGIGO -->
+            <t t-if="state.page === 'digigo'">
+                <div class="digigo-page-wrapper">
+                    <div class="digigo-card">
+                        <h2>Activation DigiGo</h2>
+                        <p>Suivez les étapes pour obtenir votre signature électronique.</p>
+
+                        <t t-if="state.digigoStep === 1">
+                            <h3>Étape 1 : Informations personnelles</h3>
+                            <input class="form-control" placeholder="Nom" t-model="state.digigoForm.nom"/>
+                            <input class="form-control" placeholder="Prénom" t-model="state.digigoForm.prenom"/>
+                            <input class="form-control" placeholder="CIN" t-model="state.digigoForm.cin"/>
+                            <input class="form-control" placeholder="Téléphone" t-model="state.digigoForm.telephone"/>
+                            <input class="form-control" placeholder="Email" t-model="state.digigoForm.email"/>
+
+                            <div class="ei-form-actions">
+                                <button class="ei-secondary-btn" t-on-click="goToStep1">Retour</button>
+                                <button class="ei-primary-btn" t-on-click="nextDigigo">Continuer →</button>
+                            </div>
+                        </t>
+
+                        <t t-if="state.digigoStep === 2">
+                            <h3>Étape 2 : Vérification d'identité</h3>
+                            <p>Veuillez uploader vos documents.</p>
+                            <input type="file"/>
+                            <input type="file"/>
+
+                            <div class="ei-form-actions">
+                                <button class="ei-secondary-btn" t-on-click="prevDigigo">Retour</button>
+                                <button class="ei-primary-btn" t-on-click="nextDigigo">Continuer →</button>
+                            </div>
+                        </t>
+
+                        <t t-if="state.digigoStep === 3">
+                            <h3>Étape 3 : Validation OTP</h3>
+                            <p>Un code a été envoyé sur votre téléphone.</p>
+                            <input class="form-control" placeholder="Entrer le code OTP" t-model="state.digigoForm.otp"/>
+
+                            <div class="ei-form-actions">
+                                <button class="ei-secondary-btn" t-on-click="prevDigigo">Retour</button>
+                                <button class="ei-primary-btn" t-on-click="nextDigigo">Valider →</button>
+                            </div>
+                        </t>
+
+                        <t t-if="state.digigoStep === 4">
+                            <h3>Demande envoyée</h3>
+                            <p>Votre demande DigiGo a été simulée avec succès.</p>
+
+                            <div class="ei-form-actions">
+                                <button class="ei-primary-btn" t-on-click="finishDigigo">
+                                    Continuer vers TTN →
+                                </button>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </t>
+
+            <!-- CACHET -->
+            <t t-if="state.page === 'cachet'">
+                <div class="digigo-page-wrapper">
+                    <div class="digigo-card">
+                        <h2>Activation Cachet électronique Entreprise-ID</h2>
+                        <p>Suivez les étapes pour activer la signature électronique entreprise.</p>
+
+                        
+
+                        <t t-if="state.cachetStep === 1">
+                            <h3>Étape 1 : Informations entreprise</h3>
+                            <input class="form-control" placeholder="Raison sociale" t-model="state.cachetForm.companyName"/>
+                            <input class="form-control" placeholder="Matricule fiscal" t-model="state.cachetForm.fiscalId"/>
+                            <input class="form-control" placeholder="Adresse" t-model="state.cachetForm.address"/>
+                            <input class="form-control" placeholder="Email entreprise" t-model="state.cachetForm.email"/>
+                            <input class="form-control" placeholder="Téléphone" t-model="state.cachetForm.phone"/>
+
+                            <div class="ei-form-actions">
+                                <button class="ei-secondary-btn" t-on-click="goToStep1">Retour</button>
+                                <button class="ei-primary-btn" t-on-click="nextCachet">Continuer →</button>
+                            </div>
+                        </t>
+
+                        <t t-if="state.cachetStep === 2">
+                            <h3>Étape 2 : Documents entreprise</h3>
+                            <input type="file"/>
+                            <input type="file"/>
+                            <input type="file"/>
+
+                            <div class="ei-form-actions">
+                                <button class="ei-secondary-btn" t-on-click="prevCachet">Retour</button>
+                                <button class="ei-primary-btn" t-on-click="nextCachet">Continuer →</button>
+                            </div>
+                        </t>
+
+                        <t t-if="state.cachetStep === 3">
+                            <h3>Étape 3 : Demande TunTrust</h3>
+                            <p>Envoyez votre dossier à TunTrust pour validation.</p>
+
+                            <div class="ei-form-actions">
+                                <button class="ei-secondary-btn" t-on-click="prevCachet">Retour</button>
+                                <button class="ei-primary-btn" t-on-click="nextCachet">J'ai envoyé la demande →</button>
+                            </div>
+                        </t>
+
+                        <t t-if="state.cachetStep === 4">
+                            <h3>Étape 4 : Upload certificat</h3>
+                            <input type="file"/>
+                            <input class="form-control" placeholder="Mot de passe certificat" t-model="state.cachetForm.certificatePassword"/>
+
+                            <div class="ei-form-actions">
+                                <button class="ei-secondary-btn" t-on-click="prevCachet">Retour</button>
+                                <button class="ei-primary-btn" t-on-click="nextCachet">Continuer →</button>
+                            </div>
+                        </t>
+
+                        <t t-if="state.cachetStep === 5">
+                            <h3>Étape 5 : Test signature</h3>
+                            <p>Tester la signature entreprise.</p>
+
+                            <div class="ei-form-actions">
+                                <button class="ei-secondary-btn" t-on-click="prevCachet">Retour</button>
+                                <button class="ei-primary-btn" t-on-click="nextCachet">Tester signature →</button>
+                            </div>
+                        </t>
+
+                        <t t-if="state.cachetStep === 6">
+                            <h3>Activation terminée</h3>
+                            <p>Votre cachet électronique entreprise est prêt en mode simulation.</p>
+
+                            <div class="ei-form-actions">
+                                <button class="ei-primary-btn" t-on-click="finishCachet">
+                                    Continuer vers TTN →
+                                </button>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </t>
+
+            <!-- USB -->
+            <t t-if="state.page === 'usb'">
+                <div class="digigo-page-wrapper">
+                    <div class="digigo-card">
+                        <h2>Activation certificat ID-Trust (USB)</h2>
+                        <p>Préparez le certificat local pour l’utilisation future dans Odoo.</p>
+
+
+                        <t t-if="state.usbStep === 1">
+                            <h3>Étape 1 : Informations certificat</h3>
+                            <input class="form-control" placeholder="Titulaire" t-model="state.usbForm.holder"/>
+                            <input class="form-control" placeholder="Numéro de série" t-model="state.usbForm.serialNumber"/>
+                            <input class="form-control" placeholder="Poste de travail" t-model="state.usbForm.workstation"/>
+
+                            <div class="ei-form-actions">
+                                <button class="ei-secondary-btn" t-on-click="goToStep1">Retour</button>
+                                <button class="ei-primary-btn" t-on-click="nextUsb">Continuer →</button>
+                            </div>
+                        </t>
+
+                        <t t-if="state.usbStep === 2">
+                            <h3>Étape 2 : Vérification poste</h3>
+                            <p>Simulation de détection du support USB.</p>
+
+                            <div class="ei-form-actions">
+                                <button class="ei-secondary-btn" t-on-click="prevUsb">Retour</button>
+                                <button class="ei-primary-btn" t-on-click="nextUsb">Tester la détection →</button>
+                            </div>
+                        </t>
+
+                        <t t-if="state.usbStep === 3">
+                            <h3>Étape 3 : Validation</h3>
+                            <p>Le certificat USB est prêt en mode simulation.</p>
+
+                            <div class="ei-form-actions">
+                                <button class="ei-secondary-btn" t-on-click="prevUsb">Retour</button>
+                                <button class="ei-primary-btn" t-on-click="finishUsb">Continuer vers TTN →</button>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </t>
+
+            <!-- TTN CONFIG -->
+            <t t-if="state.page === 'ttn_config'">
+                <div class="ei-fatoora-container">
+                    <h2>Configuration TTN</h2>
+                    <p class="ei-subtitle">Configurez votre connexion à la plateforme TTN.</p>
+
+                    <span class="ei-demo-badge" t-if="state.demoMode">Mode Démo</span>
+
+                    <div class="ei-form">
+                        <div class="ei-form-group">
+                            <label>Environnement</label>
+                            <select class="form-control" t-model="state.ttnConfig.environment">
+                                <option value="sandbox">Sandbox</option>
+                                <option value="production">Production</option>
+                            </select>
+                        </div>
+
+                        <div class="ei-form-group">
+                            <label>Client ID</label>
+                            <input class="form-control" t-model="state.ttnConfig.clientId"/>
+                        </div>
+
+                        <div class="ei-form-group">
+                            <label>Client Secret</label>
+                            <input class="form-control" t-model="state.ttnConfig.clientSecret"/>
+                        </div>
+
+                        <div class="ei-form-actions">
+                            <button class="ei-secondary-btn" t-on-click="goToStep3">Retour</button>
+                            <button class="ei-secondary-btn" t-on-click="saveTTNConfig">Enregistrer</button>
+                            <button class="ei-primary-btn" t-on-click="testTTNConnection">Tester connexion</button>
+                        </div>
+
+                        <div class="ei-status-box">
+                            <strong>Statut :</strong> <t t-esc="getStatusLabel(state.ttnConfig.status)"/>
+                            <br/>
+                            <strong>Message :</strong> <t t-esc="state.ttnConfig.lastMessage"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+            <!-- FATOORA CONFIG -->
+            <t t-if="state.page === 'fatoora_config'">
+                <div class="ei-fatoora-container">
+                    <h2>Configuration El Fatoora</h2>
+                    <p class="ei-subtitle">Configurez la connexion à la plateforme El Fatoora.</p>
+
+                    <span class="ei-demo-badge" t-if="state.demoMode">Mode Démo</span>
+
+                    <div class="ei-form">
+                        <div class="ei-form-group">
+                            <label>Environnement</label>
+                            <select class="form-control" t-model="state.fatooraConfig.environment">
+                                <option value="sandbox">Sandbox</option>
+                                <option value="production">Production</option>
+                            </select>
+                        </div>
+
+                        <div class="ei-form-group">
+                            <label>API Key</label>
+                            <input class="form-control" t-model="state.fatooraConfig.apiKey"/>
+                        </div>
+
+                        <div class="ei-form-group">
+                            <label>Secret Key</label>
+                            <input class="form-control" t-model="state.fatooraConfig.secretKey"/>
+                        </div>
+
+                        <div class="ei-form-actions">
+                            <button class="ei-secondary-btn" t-on-click="goToStep3">Retour</button>
+                            <button class="ei-secondary-btn" t-on-click="saveFatooraConfig">Enregistrer</button>
+                            <button class="ei-primary-btn" t-on-click="testFatooraConnection">Tester connexion</button>
+                        </div>
+
+                        <div class="ei-status-box">
+                            <strong>Statut :</strong> <t t-esc="getStatusLabel(state.fatooraConfig.status)"/>
+                            <br/>
+                            <strong>Message :</strong> <t t-esc="state.fatooraConfig.lastMessage"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+            <!-- SYSTEM STATUS -->
+            <t t-if="state.page === 'system_status'">
+                <div class="ei-fatoora-container">
+                    <h2>Statut de la plateforme</h2>
+
+                    <ul class="ei-status-list">
+                        <li>
+                            Signature électronique :
+                            <strong><t t-esc="getStatusLabel(state.systemStatus.signature)"/></strong>
+                        </li>
+                        <li>
+                            Connexion TTN :
+                            <strong><t t-esc="getStatusLabel(state.systemStatus.ttnConnection)"/></strong>
+                        </li>
+                        <li>
+                            Certificat :
+                            <strong><t t-esc="getStatusLabel(state.systemStatus.certificate)"/></strong>
+                        </li>
+                    </ul>
+
+                    <div class="ei-form-actions">
+                        <button class="ei-secondary-btn" t-on-click="goToStep3">Retour</button>
+                        <button class="ei-primary-btn" t-on-click="openSummary">Voir résumé global</button>
+                    </div>
+                </div>
+            </t>
+
+            <!-- INVOICE TEST -->
+            <t t-if="state.page === 'invoice_test'">
+                <div class="ei-fatoora-container">
+                    <h2>Test envoi facture</h2>
+                    <p>Envoyer une facture test vers TTN en mode simulation.</p>
+
+                    <div class="ei-status-box">
+                        <strong>Référence :</strong> <t t-esc="state.invoiceTest.reference"/>
+                        <br/>
+                        <strong>Hash :</strong> <t t-esc="state.invoiceTest.hash"/>
+                        <br/>
+                        <strong>Message :</strong> <t t-esc="state.invoiceTest.lastMessage"/>
+                    </div>
+
+                    <div class="ei-form-actions">
+                        <button class="ei-secondary-btn" t-on-click="goToStep3">Retour</button>
+                        <button class="ei-primary-btn" t-on-click="simulateInvoiceTest">Envoyer facture test</button>
+                    </div>
+                </div>
+            </t>
+
+            <!-- SUMMARY -->
+            <t t-if="state.page === 'summary'">
+                <div class="ei-fatoora-container">
+                    <h2>Résumé global</h2>
+                    <p>Vue d’ensemble de l’état d’avancement du projet.</p>
+
+                    <div class="ei-summary-grid">
+                        <div class="ei-step-card">
+                            <h4>Mode signature</h4>
+                            <p><t t-esc="state.activeMode"/></p>
+                        </div>
+                        <div class="ei-step-card">
+                            <h4>Étape 1</h4>
+                            <p><t t-esc="state.completedSteps.includes(1) ? 'Terminée' : 'Non terminée'"/></p>
+                        </div>
+                        <div class="ei-step-card">
+                            <h4>Étape 2</h4>
+                            <p><t t-esc="state.completedSteps.includes(2) ? 'Terminée' : 'Non terminée'"/></p>
+                        </div>
+                        <div class="ei-step-card">
+                            <h4>Étape 3</h4>
+                            <p><t t-esc="state.completedSteps.includes(3) ? 'Terminée' : 'Non terminée'"/></p>
+                        </div>
+                    </div>
+
+                    <div class="ei-status-box">
+                       
+                        <strong>TTN :</strong> <t t-esc="getStatusLabel(state.ttnConfig.status)"/>
+                        <br/>
+                        <strong>El Fatoora :</strong> <t t-esc="getStatusLabel(state.fatooraConfig.status)"/>
+                        <br/>
+                        <strong>Test facture :</strong> <t t-esc="getStatusLabel(state.invoiceTest.status)"/>
+                    </div>
+
+                    <div class="ei-form-actions">
+                        <button class="ei-secondary-btn" t-on-click="goToStep3">Retour</button>
+                        <button class="ei-primary-btn" t-on-click="openHistory">Voir historique</button>
+                    </div>
+                </div>
+            </t>
+
+            <!-- HISTORY -->
+            <t t-if="state.page === 'history'">
+                <div class="ei-fatoora-container">
+                    <h2>Historique des opérations</h2>
+
+                    <div class="ei-history-list">
+                        <t t-foreach="state.history" t-as="item" t-key="item.date + item.message">
+                            <div class="ei-history-item">
+                                <strong><t t-esc="item.date"/></strong>
+                                <p><t t-esc="item.message"/></p>
+                            </div>
+                        </t>
+                    </div>
+
+                    <div class="ei-form-actions">
+                        <button class="ei-secondary-btn" t-on-click="openSummary">Retour</button>
+                    </div>
+                </div>
+            </t>
+
+            <!-- EMAIL TEST MODAL -->
+            <t t-if="state.showEmailTestModal">
+                <div class="ei-modal-overlay">
+                    <div class="ei-modal">
+                        <div class="ei-modal-header">
+                            <h3>Modèle d’email TTN (Test)</h3>
+                            <button class="ei-close" t-on-click="closeEmailTestModal">×</button>
+                        </div>
+                        <div class="ei-modal-body">
+                            <label>Objet</label>
+                            <input class="form-control" value="Demande d'activation - Environnement de Test TTN"/>
+                            <label>Email</label>
+                            <textarea class="form-control" rows="10"><t t-esc="getEmailTestBody()"/></textarea>
+
+                            <div class="ei-form-actions">
+                                <button class="ei-primary-btn" t-on-click="() => copyText(getEmailTestBody())">
+                                    Copier le texte
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+            <!-- EMAIL PROD MODAL -->
+            <t t-if="state.showEmailProdModal">
+                <div class="ei-modal-overlay">
+                    <div class="ei-modal">
+                        <div class="ei-modal-header">
+                            <h3>Modèle d’email TTN (Production)</h3>
+                            <button class="ei-close" t-on-click="closeEmailProdModal">×</button>
+                        </div>
+                        <div class="ei-modal-body">
+                            <label>Objet</label>
+                            <input class="form-control" value="Demande d'activation - Environnement de Production TTN"/>
+                            <label>Email</label>
+                            <textarea class="form-control" rows="10"><t t-esc="getEmailProdBody()"/></textarea>
+
+                            <div class="ei-form-actions">
+                                <button class="ei-primary-btn" t-on-click="() => copyText(getEmailProdBody())">
+                                    Copier le texte
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+        </div>
+    </t>
+
+</templates>

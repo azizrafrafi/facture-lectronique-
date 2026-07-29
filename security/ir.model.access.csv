@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_electronic_invoice_user,electronic.invoice user,model_electronic_invoice,base.group_user,1,1,1,1
+access_electronic_invoice_config_user,electronic.invoice.config.user,model_electronic_invoice_config,base.group_user,1,1,1,1
+access_electronic_invoice_log_user,electronic.invoice.log.user,model_electronic_invoice_log,base.group_user,1,1,1,1
+access_electronic_invoice_test_user,electronic.invoice.test.user,model_electronic_invoice_test,base.group_user,1,1,1,1
+access_withholding_certificate,access.withholding.certificate,model_withholding_certificate,base.group_user,1,1,1,1

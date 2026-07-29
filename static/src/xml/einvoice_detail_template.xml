@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="electronic_invoice_tn.EInvoiceDetailTemplate">
+        <div class="ei-detail-page-scroll">
+            <div class="ei-wrapper">
+                <div class="ei-dashboard-pro">
+                    <t t-if="state.loading">
+                        <div class="ei-loading">Chargement du détail...</div>
+                    </t>
+
+                    <t t-else="">
+                        <div class="ei-detail-header">
+                            <div>
+                                <h2>Détail e-facture</h2>
+                                <p class="ei-subtitle">
+                                    Vue détaillée d’une facture électronique.
+                                </p>
+                            </div>
+
+                            <div class="ei-detail-actions-top">
+                                <button class="ei-secondary-btn" t-on-click="goBack">
+                                    Retour
+                                </button>
+
+                                <button class="ei-secondary-btn" t-on-click="relaunchSend">
+                                    Relancer envoi
+                                </button>
+
+                                <button class="ei-secondary-btn" t-on-click="checkTTNStatus">
+                                    Consulter statut TTN
+                                </button>
+
+                                <button class="ei-primary-btn" t-on-click="openOdooInvoice">
+                                    Ouvrir facture Odoo
+                                </button>
+                            </div>
+
+                            <t t-if="state.actionMessage">
+                                <div t-att-class="'ei-action-message ' + state.actionMessageType">
+                                    <t t-esc="state.actionMessage"/>
+                                </div>
+                            </t>
+                        </div>
+                        <t t-if="hasCriticalError()">
+                            <div class="ei-critical-error-box">
+                                <div class="ei-critical-error-title">Erreur critique détectée</div>
+                                <div class="ei-critical-error-text">
+                                    <t t-esc="state.invoice.last_error || 'Une erreur est survenue lors du traitement TTN.'"/>
+                                </div>
+                            </div>
+                        </t>
+
+                        <div class="ei-detail-card ei-timeline-card">
+                            <h3>Cycle de vie de la facture</h3>
+
+                            <div class="ei-timeline">
+                                <t t-foreach="getTimelineSteps()" t-as="step" t-key="step.key">
+                                    <div t-att-class="'ei-timeline-step ' + step.status">
+                                        <div class="ei-timeline-circle">
+                                            <t t-if="step.status === 'done'">✓</t>
+                                            <t t-else="">
+                                                <span class="ei-timeline-dot"/>
+                                            </t>
+                                        </div>
+
+                                        <div class="ei-timeline-label">
+                                            <t t-esc="step.label"/>
+                                        </div>
+
+                                        <div class="ei-timeline-line"
+                                             t-if="step.key !== getTimelineSteps()[getTimelineSteps().length - 1].key"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+
+                        <div class="ei-detail-grid">
+                            <div class="ei-detail-card">
+                                <h3>Informations générales</h3>
+
+                                <div class="ei-detail-row">
+                                    <span>Référence</span>
+                                    <strong><t t-esc="state.invoice.name || '-'"/></strong>
+                                </div>
+
+                                <div class="ei-detail-row">
+                                    <span>Client</span>
+                                    <strong><t t-esc="state.invoice.customer || '-'"/></strong>
+                                </div>
+
+                                <div class="ei-detail-row">
+                                    <span>Date</span>
+                                    <strong><t t-esc="state.invoice.date || '-'"/></strong>
+                                </div>
+
+                                <div class="ei-detail-row">
+                                    <span>Montant</span>
+                                    <strong><t t-esc="state.invoice.amount || 0"/> TND</strong>
+                                </div>
+                            </div>
+
+                            <div class="ei-detail-card">
+                                <h3>État électronique</h3>
+
+                                <div class="ei-detail-row">
+                                    <span>Statut</span>
+                                    <strong t-att-class="'ei-state-badge ' + getStateBadgeClass(state.invoice.state)">
+                                        <t t-esc="getStateLabel(state.invoice.state)"/>
+                                    </strong>
+                                </div>
+
+                                <div class="ei-detail-row">
+                                    <span>Réf. TTN</span>
+                                    <strong>
+                                        <t t-if="state.invoice.ttn_reference">
+                                            <t t-esc="state.invoice.ttn_reference"/>
+                                        </t>
+                                        <t t-else="">
+                                            <span class="ei-empty-value">Non disponible</span>
+                                        </t>
+                                    </strong>
+                                </div>
+
+                                <div class="ei-detail-row">
+                                    <span>Hash signature</span>
+                                    <strong><t t-esc="state.invoice.signature_hash || '-'"/></strong>
+                                </div>
+
+                                <div class="ei-detail-row">
+                                    <span>Environnement</span>
+                                    <strong><t t-esc="getEnvironmentLabel(state.invoice.environment)"/></strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ei-detail-grid">
+                            <div class="ei-detail-card">
+                                <h3>Réponse système</h3>
+
+                                <div class="ei-detail-block">
+                                    <label>Message retour</label>
+                                    <div class="ei-detail-box">
+                                        <t t-esc="state.invoice.response_message || 'Aucun message retour.'"/>
+                                    </div>
+                                </div>
+
+                                <div class="ei-detail-block">
+                                    <label>Dernière erreur</label>
+                                    <div class="ei-detail-box ei-detail-box-error">
+                                        <t t-esc="state.invoice.last_error || 'Aucune erreur.'"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ei-detail-card">
+                                <h3>Fichiers</h3>
+
+                                <div class="ei-detail-row">
+                                    <span>XML disponible</span>
+                                    <strong>
+                                        <t t-esc="state.invoice.has_xml ? 'Oui' : 'Non'"/>
+                                    </strong>
+                                </div>
+
+                                <div class="ei-detail-row">
+                                    <span>Nom du fichier XML</span>
+                                    <strong><t t-esc="state.invoice.xml_filename || '-'"/></strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ei-detail-card ei-audit-card">
+                            <h3>Historique des actions</h3>
+
+                            <t t-if="(state.invoice.history || []).length === 0">
+                                <div class="ei-empty-state-pro">
+                                    <div class="ei-empty-icon">🕘</div>
+                                    <h4>Aucune action enregistrée</h4>
+                                    <p>L'historique des événements apparaîtra ici.</p>
+                                </div>
+                            </t>
+
+                            <t t-else="">
+                                <div class="ei-audit-list">
+                                    <t t-foreach="state.invoice.history" t-as="log" t-key="log.datetime + log.action">
+                                        <div class="ei-audit-item">
+                                            <div class="ei-audit-left">
+                                                <span t-att-class="'ei-audit-badge ' + getHistoryBadgeClass(log.type)"></span>
+                                            </div>
+
+                                            <div class="ei-audit-content">
+                                                <div class="ei-audit-action">
+                                                    <t t-esc="log.action"/>
+                                                </div>
+                                                <div class="ei-audit-date">
+                                                    <t t-esc="log.datetime"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

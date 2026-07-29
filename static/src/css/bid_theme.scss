@@ -1,0 +1,474 @@
+.bid-background {
+    min-height: 100vh;
+    padding: 30px;
+    background:
+        radial-gradient(1000px 540px at -8% -15%, rgba(34, 211, 238, 0.22), transparent 62%),
+        radial-gradient(860px 500px at 102% -16%, rgba(251, 191, 36, 0.16), transparent 60%),
+        radial-gradient(940px 600px at 50% 125%, rgba(20, 184, 166, 0.14), transparent 60%),
+        linear-gradient(132deg, #dff4ff 0%, #d4eeff 42%, #cbe8ff 100%);
+}
+
+.bid-dashboard-wrapper {
+    --bid-border: rgba(56, 120, 165, 0.28);
+    --bid-panel: rgba(244, 251, 255, 0.86);
+    --bid-panel-soft: rgba(237, 248, 255, 0.84);
+    max-width: 1540px;
+    margin: 0 auto;
+    padding: 26px;
+    border-radius: 24px;
+    border: 1px solid var(--bid-border);
+    background: linear-gradient(145deg, rgba(240, 250, 255, 0.84), rgba(230, 245, 255, 0.8));
+    backdrop-filter: blur(12px);
+    box-shadow: 0 24px 50px rgba(21, 96, 145, 0.18);
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(14, 165, 233, 0.65) rgba(174, 216, 243, 0.55);
+}
+
+.bid-dashboard-wrapper::-webkit-scrollbar {
+    width: 10px;
+}
+
+.bid-dashboard-wrapper::-webkit-scrollbar-track {
+    background: rgba(174, 216, 243, 0.55);
+    border-radius: 999px;
+}
+
+.bid-dashboard-wrapper::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.9), rgba(6, 182, 212, 0.9));
+    border-radius: 999px;
+}
+
+.bid-dashboard-wrapper::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(103, 232, 249, 0.95), rgba(34, 211, 238, 0.95));
+}
+
+.bid-hero {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.bid-hero-left,
+.bid-hero-right,
+.bid-kpi-card,
+.bid-insight-panel {
+    border-radius: 18px;
+    border: 1px solid var(--bid-border);
+    background: var(--bid-panel);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 12px 24px rgba(33, 109, 157, 0.14);
+}
+
+.bid-hero-left {
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.bid-hero-left::after {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -70px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.22), transparent 65%);
+    pointer-events: none;
+}
+
+.bid-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(20, 184, 166, 0.18));
+    color: #0b4d73;
+    border: 1px solid rgba(45, 212, 191, 0.32);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+}
+
+.bid-hero-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.bid-company-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+}
+
+.bid-company-logo {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid rgba(56, 120, 165, 0.18);
+    padding: 8px;
+}
+
+.bid-company-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.bid-company-meta strong {
+    color: #08395b;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+
+.bid-hero-left h1 {
+    margin: 10px 0 8px;
+    font-size: 45px;
+    font-weight: 900;
+    line-height: 1.03;
+    color: #08395b;
+}
+
+.bid-hero-left p {
+    margin: 0;
+    color: #28516f;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 92%;
+}
+
+.bid-hero-badges {
+    margin-top: 16px;
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.bid-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    background: rgba(217, 238, 251, 0.72);
+    border: 1px solid rgba(108, 165, 205, 0.3);
+    color: #1e4b68;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.bid-badge i {
+    color: #67e8f9;
+}
+
+.bid-badge strong {
+    color: #0a3f61;
+}
+
+.bid-hero-right {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--bid-panel-soft);
+}
+
+.bid-alert {
+    border-radius: 13px;
+    padding: 14px;
+    border: 1px solid transparent;
+}
+
+.bid-alert .title {
+    font-size: 17px;
+    font-weight: 900;
+    margin-bottom: 3px;
+}
+
+.bid-alert .text {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.bid-alert-success { background: rgba(187, 247, 208, 0.45); color: #14532d; border-color: rgba(34, 197, 94, 0.45); }
+.bid-alert-warning { background: rgba(254, 243, 199, 0.6); color: #78350f; border-color: rgba(245, 158, 11, 0.45); }
+.bid-alert-danger { background: rgba(254, 226, 226, 0.62); color: #7f1d1d; border-color: rgba(248, 113, 113, 0.45); }
+.bid-alert-info { background: rgba(186, 230, 253, 0.5); color: #0b4d73; border-color: rgba(56, 189, 248, 0.45); }
+
+.bid-health-card {
+    border-radius: 13px;
+    background: rgba(228, 245, 255, 0.8);
+    border: 1px solid rgba(96, 158, 200, 0.25);
+    padding: 13px;
+}
+
+.bid-health-title {
+    color: #0e4669;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.bid-meter {
+    margin-bottom: 10px;
+}
+
+.bid-meter:last-child {
+    margin-bottom: 0;
+}
+
+.bid-meter-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+    color: #3a5f7b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.bid-meter-head strong {
+    color: #0b3d5e;
+    font-size: 12px;
+}
+
+.bid-meter-track {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(185, 221, 245, 0.8);
+    overflow: hidden;
+}
+
+.bid-meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.65s ease;
+}
+
+.bid-meter-fill.transmission {
+    background: linear-gradient(90deg, #0ea5e9, #22d3ee);
+}
+
+.bid-meter-fill.acceptance {
+    background: linear-gradient(90deg, #10b981, #2dd4bf);
+}
+
+.bid-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.bid-kpi-card {
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bid-kpi-card::before {
+    content: "";
+    position: absolute;
+    inset: auto -60px -80px auto;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.bid-kpi-card.primary::before {
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.42), transparent 66%);
+}
+
+.bid-kpi-card.neutral::before {
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.3), transparent 68%);
+}
+
+.bid-kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 14px 26px rgba(33, 109, 157, 0.2);
+}
+
+.bid-kpi-card .icon-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.bid-kpi-card.primary .icon-box {
+    background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+}
+
+.bid-kpi-card.neutral .icon-box {
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+}
+
+.bid-kpi-card .icon-box i {
+    color: #ffffff;
+    font-size: 19px;
+}
+
+.bid-kpi-card .label {
+    display: block;
+    color: #325a78;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.bid-kpi-card .value {
+    display: block;
+    margin-top: 4px;
+    color: #083b5d;
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    line-height: 1.04;
+}
+
+.bid-insight-panel {
+    margin-top: 12px;
+    padding: 16px 18px;
+    background: rgba(236, 248, 255, 0.84);
+}
+
+.bid-insight-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.bid-insight-head h3 {
+    margin: 0;
+    color: #0e4669;
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.bid-insight-head span {
+    color: #4d6c85;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.bid-insight-head strong {
+    color: #0b3d5e;
+}
+
+.bid-mini-chart {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 8px;
+    align-items: end;
+    min-height: 140px;
+}
+
+.bid-mini-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.bid-mini-bar-wrap {
+    width: 100%;
+    height: 110px;
+    border-radius: 10px;
+    background: rgba(211, 236, 251, 0.68);
+    border: 1px solid rgba(114, 171, 208, 0.28);
+    display: flex;
+    align-items: flex-end;
+    padding: 4px;
+}
+
+.bid-mini-bar {
+    width: 100%;
+    min-height: 8px;
+    border-radius: 7px;
+    background: linear-gradient(180deg, #67e8f9 0%, #06b6d4 100%);
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.32);
+    animation: bidRiseIn 0.75s ease both;
+}
+
+.bid-mini-col span {
+    color: #4a6781;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+@keyframes bidRiseIn {
+    from {
+        transform: translateY(8px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 1250px) {
+    .bid-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bid-mini-chart {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        row-gap: 12px;
+    }
+}
+
+@media (max-width: 920px) {
+    .bid-background {
+        padding: 12px;
+    }
+
+    .bid-dashboard-wrapper {
+        padding: 12px;
+        border-radius: 16px;
+        max-height: calc(100vh - 24px);
+    }
+
+    .bid-hero,
+    .bid-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bid-hero-left h1 {
+        font-size: 34px;
+    }
+
+    .bid-hero-left p {
+        max-width: 100%;
+    }
+
+    .bid-insight-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .bid-mini-chart {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .bid-kpi-card .value {
+        font-size: 36px;
+    }
+}

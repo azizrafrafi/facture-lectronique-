@@ -1,0 +1,53 @@
+/* STYLE UNIQUEMENT POUR LA PAGE DIGIGO */
+
+.digigo-page-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 0px;
+}
+
+.digigo-card {
+    width: 700px;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.digigo-card h2 {
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.digigo-card p {
+    color: #6c757d;
+    margin-bottom: 25px;
+}
+
+.digigo-card h3 {
+    margin-bottom: 20px;
+}
+
+.digigo-card input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    margin-bottom: 12px;
+}
+
+.digigo-card button {
+    margin-top: 15px;
+    padding: 10px 22px;
+    border-radius: 8px;
+    border: none;
+    background: #4c6ef5;
+    color: white;
+    cursor: pointer;
+}
+
+.digigo-upload {
+    display: flex;
+    gap: 15px;
+}

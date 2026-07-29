@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_landing_home" model="ir.actions.client">
+        <field name="name">Accueil</field>
+        <field name="tag">electronic_invoice_tn.landing_home_action</field>
+    </record>
+</odoo>

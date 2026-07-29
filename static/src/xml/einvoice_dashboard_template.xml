@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="electronic_invoice_tn.EInvoiceDashboardTemplate">
+        <div class="ei-einvoice-dashboard" style="height: 100% !important; width: 100% !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; background: #0f172a; display: flex; flex-direction: column; box-sizing: border-box;">
+            <iframe title="facture électronique" src="https://app.powerbi.com/reportEmbed?reportId=b470daef-991e-41cb-af21-852d1c1610a0&amp;autoAuth=true&amp;ctid=604f1a96-cbe8-43f8-abbf-f8eaf5d85730&amp;navContentPaneEnabled=false&amp;filterPaneEnabled=false" frameborder="0" allowFullScreen="true" style="width: 100%; height: 100%; border: none; flex: 1;"></iframe>
+        </div>
+    </t>
+
+</templates>

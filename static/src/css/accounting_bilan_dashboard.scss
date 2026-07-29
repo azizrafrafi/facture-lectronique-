@@ -1,0 +1,951 @@
+.o_action_manager,
+.o_action_manager .o_action,
+.o_action_manager .o_action .o_content,
+.o_web_client .o_action_manager,
+.o_web_client .o_action_manager .o_action,
+.o_web_client .o_action_manager .o_action .o_content {
+    height: 100%;
+    min-height: 0;
+}
+
+.ei-cfo-dashboard {
+    padding: 24px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    background: #f4f6fb;
+    color: #1f2937;
+}
+
+/* Scrollbar propre */
+.ei-cfo-dashboard::-webkit-scrollbar {
+    width: 10px;
+}
+
+.ei-cfo-dashboard::-webkit-scrollbar-track {
+    background: #e9edf5;
+    border-radius: 999px;
+}
+
+.ei-cfo-dashboard::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #8b7cf6, #5b6df6);
+    border-radius: 999px;
+}
+
+.ei-cfo-dashboard::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #7b6df1, #4f46e5);
+}
+
+.ei-cfo-loading {
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: #fff;
+    border-radius: 24px;
+    border: 1px solid #e7ebf3;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+    font-weight: 700;
+}
+
+.ei-cfo-spinner {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 3px solid #d9dff0;
+    border-top-color: #5b6df6;
+    animation: eiSpinDash 0.8s linear infinite;
+}
+
+@keyframes eiSpinDash {
+    to { transform: rotate(360deg); }
+}
+
+.ei-cfo-topbar {
+    display: grid;
+    grid-template-columns: 1.7fr 0.9fr;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.ei-cfo-topbar-left,
+.ei-cfo-topbar-right,
+.ei-card {
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid #e9edf5;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
+}
+
+.ei-cfo-topbar-left {
+    padding: 26px;
+}
+
+.ei-cfo-chip {
+    display: inline-flex;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(91, 109, 246, 0.10);
+    color: #4f46e5;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    margin-bottom: 12px;
+}
+
+.ei-cfo-topbar-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.ei-cfo-company-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+}
+
+.ei-cfo-company-logo {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid #dde5f2;
+    padding: 8px;
+}
+
+.ei-cfo-company-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.ei-cfo-company-meta strong {
+    color: #111827;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+
+.ei-cfo-topbar-left h1 {
+    margin: 0;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #111827;
+}
+
+.ei-cfo-topbar-left p {
+    margin: 10px 0 0 0;
+    color: #6b7280;
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 760px;
+}
+
+.ei-cfo-topbar-right {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    justify-content: flex-start;
+    align-items: stretch;
+}
+
+.ei-cfo-year-badge {
+    align-self: flex-end;
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 700;
+}
+
+.ei-cfo-year-badge span {
+    color: #111827;
+    font-weight: 800;
+}
+
+.ei-cfo-alert {
+    border-radius: 20px;
+    padding: 18px;
+    color: #fff;
+}
+
+.ei-cfo-alert-success { background: linear-gradient(135deg, #16a34a, #22c55e); }
+.ei-cfo-alert-warning { background: linear-gradient(135deg, #d97706, #f59e0b); }
+.ei-cfo-alert-danger { background: linear-gradient(135deg, #dc2626, #ef4444); }
+.ei-cfo-alert-info { background: linear-gradient(135deg, #2563eb, #60a5fa); }
+
+.ei-cfo-alert-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.ei-cfo-alert-text {
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0.97;
+}
+
+.ei-cfo-quick-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.ei-cfo-quick-card {
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #f8faff 0%, #f2f6ff 100%);
+    border: 1px solid #e1e7f3;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.ei-cfo-quick-card span {
+    display: block;
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.ei-cfo-quick-card strong {
+    display: block;
+    color: #111827;
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.ei-cfo-grid-main {
+    display: grid;
+    grid-template-columns: 1.2fr 1.1fr 0.8fr;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.ei-cfo-grid-second {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr 1.1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.ei-cfo-grid-third {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.ei-card {
+    padding: 22px;
+}
+
+.ei-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.ei-card-head h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: #1f2937;
+}
+
+.ei-note-muted {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #94a3b8;
+}
+
+.ei-card-head span {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 700;
+}
+
+.ei-revenue-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 20px;
+    align-items: center;
+}
+
+.ei-mini-bars {
+    height: 210px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    align-items: end;
+}
+
+.ei-mini-bar-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ei-mini-bar-wrap {
+    height: 170px;
+    display: flex;
+    gap: 7px;
+    align-items: end;
+}
+
+.ei-mini-bar {
+    width: 18px;
+    min-height: 12px;
+    border-radius: 12px 12px 5px 5px;
+}
+
+.ei-mini-bar.previous {
+    background: linear-gradient(180deg, #fda4af, #fb7185);
+}
+
+.ei-mini-bar.current {
+    background: linear-gradient(180deg, #93c5fd, #3b82f6);
+}
+
+.ei-mini-bar-label {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 700;
+}
+
+.ei-metrics-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ei-accounting-story,
+.ei-bilan-insights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #edf2f7;
+}
+
+.ei-accounting-block,
+.ei-bilan-insight-block {
+    background: linear-gradient(180deg, #fbfcff 0%, #f7f9fd 100%);
+    border: 1px solid #e8edf5;
+    border-radius: 18px;
+    padding: 16px;
+}
+
+.ei-accounting-block-title {
+    margin-bottom: 14px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.ei-accounting-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.ei-accounting-row:last-child {
+    border-bottom: none;
+}
+
+.ei-accounting-row span {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ei-accounting-row strong {
+    color: #111827;
+    font-size: 14px;
+    font-weight: 900;
+    text-align: right;
+}
+
+.ei-accounting-row.accent {
+    margin-top: 4px;
+    padding-top: 14px;
+}
+
+.ei-accounting-row.accent span,
+.ei-accounting-row.accent strong {
+    color: #1f2937;
+}
+
+.ei-accounting-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ei-accounting-list-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    align-items: center;
+}
+
+.ei-accounting-list-row span {
+    color: #111827;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: right;
+}
+
+.ei-accounting-list-meta strong {
+    display: block;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.ei-accounting-line-track {
+    height: 8px;
+    background: #edf2f7;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.ei-accounting-line-fill {
+    height: 100%;
+    border-radius: 999px;
+}
+
+.ei-accounting-line-fill.positive {
+    background: linear-gradient(90deg, #34d399, #10b981);
+}
+
+.ei-accounting-line-fill.neutral {
+    background: linear-gradient(90deg, #93c5fd, #3b82f6);
+}
+
+.ei-accounting-line-fill.warning {
+    background: linear-gradient(90deg, #fbbf24, #f59e0b);
+}
+
+.ei-accounting-empty {
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 0 2px;
+}
+
+.ei-metric-big .label {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.ei-metric-big .value {
+    font-size: 30px;
+    font-weight: 800;
+    color: #111827;
+    line-height: 1.1;
+}
+
+.ei-metric-big .value span {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 700;
+}
+
+.ei-bilan-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.ei-bilan-panel {
+    background: #fafbff;
+    border: 1px solid #eceff7;
+    border-radius: 18px;
+    padding: 16px;
+}
+
+.ei-bilan-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    color: #111827;
+}
+
+.ei-bilan-line,
+.ei-bilan-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #edf1f7;
+    font-size: 14px;
+}
+
+.ei-bilan-line span {
+    color: #64748b;
+    font-weight: 700;
+}
+
+.ei-bilan-line strong,
+.ei-bilan-total strong {
+    color: #111827;
+    font-weight: 800;
+}
+
+.ei-bilan-total {
+    border-bottom: none;
+    padding-top: 14px;
+}
+
+.people-style-card .ei-exec-kpi-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ei-exec-kpi {
+    display: grid;
+    grid-template-columns: 16px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.ei-exec-kpi:last-child {
+    border-bottom: none;
+}
+
+.ei-avatar-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+}
+
+.ei-avatar-dot.purple { background: #8b5cf6; }
+.ei-avatar-dot.blue { background: #3b82f6; }
+.ei-avatar-dot.orange { background: #f59e0b; }
+.ei-avatar-dot.green { background: #22c55e; }
+
+.ei-exec-kpi-content .name {
+    font-weight: 800;
+    color: #111827;
+    font-size: 14px;
+}
+
+.ei-exec-kpi-content .sub {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.ei-exec-kpi-value {
+    font-size: 16px;
+    font-weight: 800;
+    color: #111827;
+}
+
+.ei-score-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.ei-score-box {
+    background: #f8fafc;
+    border: 1px solid #edf2f7;
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.ei-score-box span {
+    color: #64748b;
+    font-weight: 700;
+}
+
+.ei-score-box strong {
+    color: #111827;
+    font-weight: 800;
+}
+
+.ei-profit-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    align-items: center;
+}
+
+.ei-donut-visual {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background:
+        conic-gradient(#8b5cf6 0 26%, #ec4899 26% 56%, #facc15 56% 74%, #38bdf8 74% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.ei-donut-visual::after {
+    content: "";
+    width: 86px;
+    height: 86px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.ei-donut-center {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.ei-donut-title {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 700;
+}
+
+.ei-donut-value {
+    margin-top: 4px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #111827;
+}
+
+.ei-profit-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ei-profit-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 1px solid #eef2f7;
+    border-radius: 16px;
+}
+
+.ei-profit-line span {
+    color: #64748b;
+    font-weight: 700;
+}
+
+.ei-profit-line strong {
+    color: #111827;
+    font-weight: 800;
+}
+
+.ei-profit-line.highlight {
+    background: linear-gradient(135deg, rgba(91, 109, 246, 0.08), rgba(236, 72, 153, 0.08));
+}
+
+.ei-progress-section {
+    margin-bottom: 18px;
+}
+
+.ei-progress-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.ei-progress-top span {
+    color: #64748b;
+    font-weight: 700;
+}
+
+.ei-progress-top strong {
+    color: #111827;
+    font-weight: 800;
+}
+
+.ei-progress-track {
+    height: 12px;
+    background: #edf2f7;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.ei-progress-fill-main {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #6366f1, #3b82f6);
+}
+
+.ei-einvoice-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.ei-e-stat {
+    padding: 14px;
+    border-radius: 16px;
+    background: #f8fafc;
+    border: 1px solid #edf2f7;
+}
+
+.ei-e-stat.success {
+    background: rgba(34, 197, 94, 0.08);
+}
+
+.ei-e-stat.danger {
+    background: rgba(239, 68, 68, 0.08);
+}
+
+.ei-e-stat .label {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.ei-e-stat .value {
+    color: #111827;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.ei-ranking-list-v2 {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ei-empty-state {
+    min-height: 120px;
+    border: 1px dashed #d7deea;
+    border-radius: 14px;
+    background: #f8fafc;
+    color: #64748b;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+}
+
+.ei-ranking-row-v2 {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 14px;
+    align-items: center;
+}
+
+.ei-ranking-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ei-bullet {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.ei-bullet.blue { background: #3b82f6; }
+.ei-bullet.red { background: #ef4444; }
+.ei-bullet.purple { background: #8b5cf6; }
+
+.ei-ranking-name-wrap .title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #111827;
+}
+
+.ei-ranking-name-wrap .subtitle {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.ei-ranking-right strong {
+    display: block;
+    text-align: right;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #111827;
+}
+
+.ei-rank-bar {
+    height: 10px;
+    background: #edf2f7;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.ei-rank-fill {
+    height: 100%;
+    border-radius: 999px;
+}
+
+.ei-rank-fill.blue { background: linear-gradient(90deg, #60a5fa, #2563eb); }
+.ei-rank-fill.red { background: linear-gradient(90deg, #f87171, #dc2626); }
+.ei-rank-fill.purple { background: linear-gradient(90deg, #c4b5fd, #7c3aed); }
+
+.ei-line-chart-simulated {
+    padding-top: 18px;
+}
+
+.ei-line-area {
+    height: 230px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 10px;
+    align-items: end;
+    border-bottom: 2px solid #e8edf5;
+    position: relative;
+}
+
+.ei-line-point-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+}
+
+.ei-line-column {
+    position: relative;
+    width: 100%;
+    height: 190px;
+}
+
+.ei-line-point {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ec4899;
+    box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.16);
+}
+
+.ei-line-point.revenue {
+    background: #ec4899;
+    box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.16);
+}
+
+.ei-line-point.paid {
+    width: 10px;
+    height: 10px;
+    background: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+}
+
+.ei-line-month {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 700;
+}
+
+@media (max-width: 1450px) {
+    .ei-cfo-quick-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .ei-accounting-story,
+    .ei-bilan-insights {
+        grid-template-columns: 1fr;
+    }
+
+    .ei-cfo-grid-main,
+    .ei-cfo-grid-second,
+    .ei-cfo-grid-third {
+        grid-template-columns: 1fr;
+    }
+
+    .ei-cfo-topbar {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .ei-revenue-layout,
+    .ei-bilan-panels,
+    .ei-profit-layout,
+    .ei-ranking-row-v2,
+    .ei-einvoice-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .ei-mini-bars {
+        grid-template-columns: repeat(3, 1fr);
+        height: auto;
+        gap: 18px;
+    }
+
+    .ei-line-area {
+        grid-template-columns: repeat(6, 1fr);
+        height: auto;
+        row-gap: 18px;
+    }
+}
+
+/* Force Power BI dashboard to cover the whole screen by stripping Odoo default padding/margins */
+.o_action_manager:has(.ei-cfo-dashboard),
+.o_action:has(.ei-cfo-dashboard),
+.o_content:has(.ei-cfo-dashboard),
+.o_view_controller:has(.ei-cfo-dashboard),
+.o_action_manager:has(.ei-cfo-dashboard) > .o_action,
+.o_action:has(.ei-cfo-dashboard) > .o_content,
+.o_action_manager:has(.ei-einvoice-dashboard),
+.o_action:has(.ei-einvoice-dashboard),
+.o_content:has(.ei-einvoice-dashboard),
+.o_view_controller:has(.ei-einvoice-dashboard),
+.o_action_manager:has(.ei-einvoice-dashboard) > .o_action,
+.o_action:has(.ei-einvoice-dashboard) > .o_content,
+.o_action_manager:has(.bid-dashboard),
+.o_action:has(.bid-dashboard),
+.o_content:has(.bid-dashboard),
+.o_view_controller:has(.bid-dashboard),
+.o_action_manager:has(.bid-dashboard) > .o_action,
+.o_action:has(.bid-dashboard) > .o_content,
+.o_action_manager:has(.purchase-dashboard),
+.o_action:has(.purchase-dashboard),
+.o_content:has(.purchase-dashboard),
+.o_view_controller:has(.purchase-dashboard),
+.o_action_manager:has(.purchase-dashboard) > .o_action,
+.o_action:has(.purchase-dashboard) > .o_content {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    background: #0f172a !important;
+}

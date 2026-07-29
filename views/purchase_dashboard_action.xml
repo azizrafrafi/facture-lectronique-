@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_purchase_dashboard" model="ir.actions.client">
+        <field name="name">Dashboard d'achat</field>
+        <field name="tag">purchase_dashboard_action</field>
+    </record>
+</odoo>

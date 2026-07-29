@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="electronic_invoice_tn.EInvoiceHistoryTemplate">
+        <div class="ei-history-page-scroll">
+            <div class="ei-wrapper">
+                <div class="ei-dashboard-pro">
+                    <h2>Historique des e-factures</h2>
+                    <p class="ei-subtitle">
+                        Liste complète des factures électroniques.
+                    </p>
+
+                    <t t-if="state.loading">
+                        <div class="ei-loading">Chargement...</div>
+                    </t>
+
+                    <t t-else="">
+                        <!-- FILTRES + RECHERCHE -->
+                        <div class="ei-history-toolbar">
+                            <div class="ei-history-filters">
+                                <button t-att-class="state.filter === 'all' ? 'active' : ''"
+                                        t-on-click="() => this.setFilter('all')">
+                                    Tous
+                                </button>
+
+                                <button t-att-class="state.filter === 'accepted' ? 'active' : ''"
+                                        t-on-click="() => this.setFilter('accepted')">
+                                    Acceptées
+                                </button>
+
+                                <button t-att-class="state.filter === 'rejected' ? 'active' : ''"
+                                        t-on-click="() => this.setFilter('rejected')">
+                                    Rejetées
+                                </button>
+
+                                <button t-att-class="state.filter === 'sent' ? 'active' : ''"
+                                        t-on-click="() => this.setFilter('sent')">
+                                    Envoyées
+                                </button>
+
+                                <button t-att-class="state.filter === 'signed' ? 'active' : ''"
+                                        t-on-click="() => this.setFilter('signed')">
+                                    Signées
+                                </button>
+
+                                <button t-att-class="state.filter === 'xml_generated' ? 'active' : ''"
+                                        t-on-click="() => this.setFilter('xml_generated')">
+                                    XML générés
+                                </button>
+
+                                <button t-att-class="state.filter === 'error' ? 'active' : ''"
+                                        t-on-click="() => this.setFilter('error')">
+                                    Erreurs
+                                </button>
+                            </div>
+
+                            <div class="ei-search-bar">
+                                <input type="text"
+                                    placeholder="Rechercher par référence, client ou TTN..."
+                                    t-on-input="onSearch"/>
+                            </div>
+                        </div>
+
+                        <!-- TABLEAU -->
+                        <div class="ei-history-table-wrapper">
+                            <table class="ei-history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Référence</th>
+                                        <th>Client</th>
+                                        <th>Date</th>
+                                        <th>Montant</th>
+                                        <th>Statut</th>
+                                        <th>Réf. TTN</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="filteredInvoices().length === 0">
+                                        <tr>
+                                            <td colspan="7">
+                                                <div class="ei-empty-state-pro">
+                                                    <div class="ei-empty-icon">📄</div>
+                                                    <h4>Aucune facture trouvée</h4>
+                                                    <p>Essayez de modifier vos filtres ou créez une nouvelle facture électronique.</p>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </t>
+
+                                    <t t-foreach="filteredInvoices()" t-as="inv" t-key="inv.id">
+                                        <tr>
+                                            <td><t t-esc="inv.name"/></td>
+                                            <td><t t-esc="inv.customer"/></td>
+                                            <td><t t-esc="inv.date"/></td>
+                                            <td><t t-esc="inv.amount"/> TND</td>
+                                            <td>
+                                                <span t-att-class="'ei-state-badge ' + this.getStateBadgeClass(inv.state)">
+                                                    <t t-esc="getStateLabel(inv.state)"/>
+                                                </span>
+                                            </td>
+                                            <td><t t-esc="inv.ttn_reference"/></td>
+                                            <td>
+                                                <button class="ei-secondary-btn"
+                                                        t-on-click="() => this.openInvoice(inv.id)">
+                                                    Ouvrir
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

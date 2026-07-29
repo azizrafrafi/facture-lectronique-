@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="electronic_invoice_tn.WithholdingCertificateAppTemplate">
+
+        <div class="ei-withholding-container">
+
+            <!-- Background -->
+            <div class="glow-bg">
+                <div class="glow-sphere glow-1"/>
+                <div class="glow-sphere glow-2"/>
+            </div>
+
+            <!-- HEADER -->
+            <div class="top-nav-bar animate-up">
+
+                <div class="brand-logo">
+                    <i class="fa fa-university logo-icon"/>
+                    <span>TUNISIE RETENUE À LA SOURCE</span>
+                </div>
+
+                <div class="system-status-pill" t-on-click="toggleHistory">
+                    <span class="status-dot green pulse"/>
+                    <span>
+                        HISTORIQUE :
+                        <strong class="green-text">
+                            <t t-esc="state.historyList.length"/>
+                            ENREGISTRÉS
+                        </strong>
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- TITLE -->
+            <header class="app-header animate-up">
+
+                <div class="app-badge">
+                    <i class="fa fa-shield"/>
+                    <span>
+                        CONFORMITÉ FISCALE TUNISIENNE - SCHÉMA TEJ 1.0
+                    </span>
+                </div>
+
+                <h1 class="main-title">
+                    Générateur de Certificat de Retenue
+                </h1>
+
+                <p class="subtitle">
+                    Génération automatique des certificats de retenue à la source
+                    à partir des factures Odoo.
+                </p>
+
+            </header>
+
+            <!-- EDITOR -->
+            <t t-if="state.viewMode === 'editor'">
+
+                <div class="app-main-layout animate-up">
+
+                    <!-- LEFT -->
+                    <div class="editor-column"
+                         style="display:flex; flex-direction:column; gap:24px;">
+
+                        <!-- FACTURE -->
+                        <div class="premium-card">
+
+                            <div class="card-header">
+                                <div class="icon-wrapper blue">
+                                    <i class="fa fa-file-text-o"/>
+                                </div>
+
+                                <h4>Informations de la Facture</h4>
+                            </div>
+
+                            <div class="form-grid">
+
+                                <!-- FACTURE ODOO -->
+                                <div class="input-group full-width">
+
+                                    <label>Facture Odoo</label>
+
+                                    <select t-model="state.form.invoice_id">
+
+                                        <option value="">
+                                            Sélectionner une facture
+                                        </option>
+
+                                        <t t-foreach="state.invoices"
+                                           t-as="inv"
+                                           t-key="inv.id">
+
+                                            <option t-att-value="inv.id">
+
+                                                <t t-esc="inv.name"/>
+                                                -
+                                                <t t-esc="inv.partner_id[1]"/>
+
+                                            </option>
+
+                                        </t>
+
+                                    </select>
+
+                                </div>
+
+                                <!-- CERTIFICAT -->
+                                <div class="input-group">
+
+                                    <label>Référence Certificat</label>
+
+                                    <input type="text"
+                                           t-model="state.form.name"
+                                           placeholder="CERT-RS-001"/>
+
+                                </div>
+
+                                <!-- NUMERO -->
+                                <div class="input-group">
+
+                                    <label>Numéro de la Facture</label>
+
+                                    <input type="text"
+                                           t-model="state.form.invoice_number"
+                                           readonly="readonly"/>
+
+                                </div>
+
+                                <!-- DATE -->
+                                <div class="input-group">
+
+                                    <label>Date de Paiement</label>
+
+                                    <input type="date"
+                                           t-model="state.form.payment_date"
+                                           readonly="readonly"/>
+
+                                </div>
+
+                                <!-- ANNEE -->
+                                <div class="input-group">
+
+                                    <label>Année de Facturation</label>
+
+                                    <input type="text"
+                                           t-model="state.form.invoice_year"
+                                           readonly="readonly"/>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ENTREPRISE -->
+                        <div class="premium-card">
+
+                            <div class="card-header">
+
+                                <div class="icon-wrapper purple">
+                                    <i class="fa fa-building-o"/>
+                                </div>
+
+                                <h4>
+                                    Informations de l'Entreprise
+                                </h4>
+
+                            </div>
+
+                            <div class="form-grid">
+
+                                <div class="input-group full-width">
+
+                                    <label>Raison Sociale</label>
+
+                                    <input type="text"
+                                           t-model="state.form.declarant_name"
+                                           readonly="readonly"/>
+
+                                </div>
+
+                                <div class="input-group full-width">
+
+                                    <label>Adresse</label>
+
+                                    <input type="text"
+                                           t-model="state.form.declarant_address"
+                                           readonly="readonly"/>
+
+                                </div>
+
+                                <div class="input-group">
+
+                                    <label>Matricule Fiscal</label>
+
+                                    <input type="text"
+                                           t-model="state.form.declarant_matricule"
+                                           readonly="readonly"/>
+
+                                </div>
+
+                                <div class="input-group">
+
+                                    <label>Catégorie</label>
+
+                                    <select t-model="state.form.declarant_category"
+                                            disabled="disabled">
+
+                                        <option value="PM">
+                                            Personne Morale
+                                        </option>
+
+                                        <option value="PP">
+                                            Personne Physique
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- CLIENT -->
+                        <div class="premium-card">
+
+                            <div class="card-header">
+
+                                <div class="icon-wrapper emerald">
+                                    <i class="fa fa-user-circle-o"/>
+                                </div>
+
+                                <h4>
+                                    Informations du Client
+                                </h4>
+
+                            </div>
+
+                            <div class="form-grid">
+
+                                <!-- TYPE -->
+                                <div class="input-group full-width">
+
+                                    <label>Type Client</label>
+
+                                    <input type="text"
+                                           t-att-value="state.form.beneficiary_type === 'cin' ? 'Personne Physique' : 'Entreprise'"
+                                           readonly="readonly"/>
+
+                                </div>
+
+                                <!-- NOM -->
+                                <div class="input-group full-width">
+
+                                    <label>Nom / Société</label>
+
+                                    <input type="text"
+                                           t-model="state.form.beneficiary_name"
+                                           readonly="readonly"/>
+
+                                </div>
+
+                                <!-- ADRESSE -->
+                                <div class="input-group full-width">
+
+                                    <label>Adresse</label>
+
+                                    <input type="text"
+                                           t-model="state.form.beneficiary_address"
+                                           readonly="readonly"/>
+
+                                </div>
+
+                                <!-- EMAIL -->
+                                <div class="input-group">
+
+                                    <label>Email</label>
+
+                                    <input type="email"
+                                           t-model="state.form.beneficiary_email"
+                                           readonly="readonly"/>
+
+                                </div>
+
+                                <!-- PHONE -->
+                                <div class="input-group">
+
+                                    <label>Téléphone</label>
+
+                                    <input type="text"
+                                           t-model="state.form.beneficiary_phone"
+                                           readonly="readonly"/>
+
+                                </div>
+
+                                <!-- MATRICULE -->
+                                <t t-if="state.form.beneficiary_type === 'matricule'">
+
+                                    <div class="input-group full-width">
+
+                                        <label>Matricule Fiscal</label>
+
+                                        <input type="text"
+                                               t-model="state.form.beneficiary_matricule"
+                                               readonly="readonly"/>
+
+                                    </div>
+
+                                </t>
+
+                                <!-- CIN -->
+                                <t t-if="state.form.beneficiary_type === 'cin'">
+
+                                    <div class="input-group full-width">
+
+                                        <label>CIN</label>
+
+                                        <input type="text"
+                                               t-model="state.form.beneficiary_cin"
+                                               readonly="readonly"/>
+
+                                    </div>
+
+                                </t>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT -->
+                    <div class="computation-column"
+                         style="display:flex; flex-direction:column; gap:24px;">
+
+                        <!-- CALCUL -->
+                        <div class="premium-card">
+
+                            <div class="card-header">
+
+                                <div class="icon-wrapper emerald">
+                                    <i class="fa fa-calculator"/>
+                                </div>
+
+                                <h4>Calculateur de Retenue</h4>
+
+                            </div>
+
+                            <div style="display:flex; flex-direction:column; gap:16px;">
+
+                                <!-- HT -->
+                                <div class="input-group">
+
+                                    <label>Montant HT</label>
+
+                                    <input type="number"
+                                           step="0.001"
+                                           t-model.number="state.form.amount_ht"
+                                           readonly="readonly"/>
+
+                                </div>
+
+                                <!-- RS -->
+                                <div class="input-group">
+
+                                    <label>Taux Retenue (%)</label>
+
+                                    <select t-model.number="state.form.rs_rate"
+                                            t-on-change="recalculateAmounts">
+
+                                        <option value="1.0">1%</option>
+                                        <option value="1.5">1.5%</option>
+                                        <option value="3.0">3%</option>
+                                        <option value="10.0">10%</option>
+                                        <option value="15.0">15%</option>
+
+                                    </select>
+
+                                </div>
+
+                                <!-- TVA -->
+                                <div class="input-group">
+
+                                    <label>Taux TVA (%)</label>
+
+                                    <select t-model.number="state.form.tva_rate"
+                                            disabled="disabled">
+
+                                        <option value="19.0">19%</option>
+                                        <option value="13.0">13%</option>
+                                        <option value="7.0">7%</option>
+                                        <option value="0.0">0%</option>
+
+                                    </select>
+
+                                </div>
+
+                                <!-- RESULTATS -->
+                                <div class="computation-panel"
+                                     style="margin-top:10px;">
+
+                                    <div class="computation-row">
+
+                                        <span>Montant TVA</span>
+
+                                        <span class="amount-val">
+                                            <t t-esc="formatAmount(state.form.amount_tva)"/>
+                                            TND
+                                        </span>
+
+                                    </div>
+
+                                    <div class="computation-row">
+
+                                        <span>Montant TTC</span>
+
+                                        <span class="amount-val">
+                                            <t t-esc="formatAmount(state.form.amount_ttc)"/>
+                                            TND
+                                        </span>
+
+                                    </div>
+
+                                    <div class="computation-row"
+                                         style="color:#e11d48;
+                                                background-color:#fff1f2;
+                                                padding:6px;
+                                                border-radius:6px;">
+
+                                        <span>Montant Retenu</span>
+
+                                        <span class="amount-val"
+                                              style="color:#e11d48;">
+
+                                            <t t-esc="formatAmount(state.form.amount_rs)"/>
+                                            TND
+
+                                        </span>
+
+                                    </div>
+
+                                    <div class="net-total-row">
+
+                                        <span>Montant Net</span>
+
+                                        <span class="amount-val">
+
+                                            <t t-esc="formatAmount(state.form.amount_net)"/>
+                                            TND
+
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- BUTTONS -->
+                                <div class="form-actions">
+
+                                    <button class="btn-preview"
+                                            t-on-click="goToPreview">
+
+                                        <i class="fa fa-eye"/>
+                                        Prévisualiser
+
+                                    </button>
+
+                                    <button class="btn-save"
+                                            t-on-click="saveAndGenerateXML">
+
+                                        <i class="fa fa-save"/>
+                                        Générer XML
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </t>
+
+        </div>
+
+    </t>
+
+</templates>

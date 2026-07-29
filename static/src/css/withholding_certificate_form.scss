@@ -1,0 +1,150 @@
+﻿.ei-wht-form.o_form_view {
+    height: 100%;
+}
+
+.ei-wht-form.o_form_view .o_form_renderer {
+    height: calc(100vh - 95px);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.ei-wht-form.o_form_view .o_form_renderer::-webkit-scrollbar {
+    width: 10px;
+}
+
+.ei-wht-form.o_form_view .o_form_renderer::-webkit-scrollbar-thumb {
+    background: #9ca3af;
+    border-radius: 999px;
+}
+
+.ei-wht-form .o_form_sheet_bg {
+    background: #f5f7fb;
+    padding: 14px 16px;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+.ei-wht-form .o_form_sheet {
+    width: 100%;
+    max-width: none !important;
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid #dbe3ef;
+    border-radius: 8px;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+.ei-wht-form .oe_title {
+    display: none;
+}
+
+.ei-wht-form .o_group .o_horizontal_separator {
+    color: #0f172a;
+    font-size: 36px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    border-bottom: 1px solid #dbe3ef;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+}
+
+.ei-wht-form .o_group .o_group {
+    padding: 10px 0;
+}
+
+.ei-wht-form .o_group .o_td_label .o_form_label {
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.ei-wht-form .o_group .o_input,
+.ei-wht-form .o_group .o_field_widget input,
+.ei-wht-form .o_group .o_field_widget textarea,
+.ei-wht-form .o_group .o_field_widget select {
+    min-height: 40px;
+    border: 1px solid #aeb8c7;
+    border-radius: 4px;
+    background: #fff;
+    font-size: 17px;
+}
+
+.ei-wht-form .o_group .o_input:focus,
+.ei-wht-form .o_group .o_field_widget input:focus,
+.ei-wht-form .o_group .o_field_widget textarea:focus,
+.ei-wht-form .o_group .o_field_widget select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.ei-wht-form .o_group .o_field_widget.o_readonly_modifier {
+    background: #f1f5f9;
+    border: 1px solid #d5dce8;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-weight: 700;
+}
+
+.ei-wht-form .btn-primary,
+.ei-wht-form .btn-secondary {
+    min-height: 42px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.ei-wht-form .btn-primary {
+    background: #0ea5e9;
+    border-color: #0ea5e9;
+    color: #fff;
+}
+
+.ei-wht-form .btn-secondary {
+    background: #0b6bdc;
+    border-color: #0b6bdc;
+    color: #fff;
+}
+
+.ei-wht-form .o_field_widget[name="beneficiary_type"] .o_radio_item {
+    margin-right: 16px;
+}
+
+.ei-wht-form .o_field_widget[name="beneficiary_type"] {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    flex-wrap: nowrap;
+}
+
+.ei-wht-form .o_field_widget[name="beneficiary_type"] .o_radio_item {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 0;
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+.ei-wht-form .o_field_widget[name="beneficiary_type"] .o_radio_item input[type="radio"] {
+    margin-right: 8px;
+}
+
+/* Extra spacing between "Entreprise" text and the next radio */
+.ei-wht-form .o_field_widget[name="beneficiary_type"] .o_radio_item:first-child {
+    margin-right: 28px;
+}
+
+@media (max-width: 900px) {
+    .ei-wht-form.o_form_view .o_form_renderer {
+        height: auto;
+        overflow: visible;
+    }
+
+    .ei-wht-form .o_group .o_horizontal_separator {
+        font-size: 28px;
+    }
+}

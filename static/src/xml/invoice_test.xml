@@ -1,0 +1,35 @@
+<t t-name="InvoiceTestPage">
+
+<div class="ei-page-wrapper">
+
+<div class="ei-card">
+
+<h2>Test envoi facture</h2>
+
+<p>
+
+Envoyer une facture test vers TTN.
+
+</p>
+
+<button class="ei-primary-btn">
+
+Envoyer facture test
+
+</button>
+
+<div class="ei-result">
+
+<p>
+
+Statut : Acceptée
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</t>

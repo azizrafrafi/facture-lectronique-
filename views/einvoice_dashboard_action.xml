@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="action_einvoice_dashboard" model="ir.actions.client">
+        <field name="name">Dashboard E-Facturation</field>
+        <field name="tag">einvoice_dashboard_action</field>
+    </record>
+
+</odoo>

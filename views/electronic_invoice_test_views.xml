@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_electronic_invoice_test_list" model="ir.ui.view">
+        <field name="name">electronic.invoice.test.list</field>
+        <field name="model">electronic.invoice.test</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="environment"/>
+                <field name="state"/>
+                <field name="ttn_reference"/>
+                <field name="sent_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_electronic_invoice_test_form" model="ir.ui.view">
+        <field name="name">electronic.invoice.test.form</field>
+        <field name="model">electronic.invoice.test</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="environment"/>
+                        <field name="state"/>
+                    </group>
+                    <group>
+                        <field name="xml_generated"/>
+                        <field name="signature_hash"/>
+                        <field name="ttn_reference"/>
+                        <field name="sent_date"/>
+                    </group>
+                    <group>
+                        <field name="response_message"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_electronic_invoice_test" model="ir.actions.act_window">
+        <field name="name">E-Invoice Test</field>
+        <field name="res_model">electronic.invoice.test</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

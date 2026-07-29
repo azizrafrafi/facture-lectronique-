@@ -1,0 +1,18 @@
+<templates xml:space="preserve">
+
+<t t-name="ElectronicInvoiceHome">
+
+<div class="ei-hero">
+
+    <h1>Facturation électronique – Tunisie</h1>
+
+    <button class="ei-btn-primary"
+            t-on-click="goToSteps">
+        Démarrer
+    </button>
+
+</div>
+
+</t>
+
+</templates>

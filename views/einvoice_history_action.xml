@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="action_einvoice_history" model="ir.actions.client">
+        <field name="name">Historique E-Factures</field>
+        <field name="tag">einvoice_history_action</field>
+    </record>
+
+</odoo>

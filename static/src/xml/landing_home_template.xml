@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="electronic_invoice_tn.LandingHomeTemplate">
+        <div class="ei-home-page premium-light">
+            <!-- Animated Background Glows -->
+            <div class="glow-bg">
+                <div class="glow-sphere glow-1"/>
+                <div class="glow-sphere glow-2"/>
+                <div class="glow-sphere glow-3"/>
+            </div>
+
+            <!-- Top Dashboard Bar -->
+            <div class="top-nav-bar animate-up">
+                <div class="brand-logo">
+                    <i class="fa fa-bolt logo-icon"/>
+                    <span>TUNISIE E-FACTURE</span>
+                </div>
+            </div>
+
+            <!-- Header Section -->
+            <header class="ei-home-header animate-up delay-1">
+                <h1 class="welcome-text">Bonjour, <span class="user-highlight"><t t-esc="userName"/></span> !</h1>
+                <h2 class="main-title">Pilotez votre facturation électronique</h2>
+                <p class="subtitle">
+                    Générez, signez et transmettez vos factures conformes aux exigences de la DGI et de la TTN à partir d'un espace sécurisé unique.
+                </p>
+                <div class="header-actions">
+                    <button class="primary-btn" t-on-click="openWizard">
+                        <i class="fa fa-magic"/> Assistant d'Activation
+                    </button>
+                    <button class="secondary-btn" t-on-click="openInvoices">
+                        <i class="fa fa-file-text-o"/> Gérer mes factures
+                    </button>
+                </div>
+            </header>
+
+            <!-- Guide Section (Interactive Workflow) -->
+            <section class="ei-home-guide-section animate-up delay-2">
+                <div class="section-header">
+                    <div class="section-title-wrapper">
+                        <span class="section-subtitle">Flux Opérationnel</span>
+                        <h3 class="section-main-title">Comment fonctionne la facturation électronique ?</h3>
+                    </div>
+                </div>
+                
+                <div class="ei-steps-grid">
+                    <!-- Step 1 -->
+                    <div class="step-card animate-up delay-2">
+                        <div class="card-border-glow"/>
+                        <div class="step-badge">Étape 01</div>
+                        <div class="step-icon-wrapper cyan">
+                            <i class="fa fa-code"/>
+                        </div>
+                        <h3>Génération</h3>
+                        <p>Conversion instantanée de vos factures clients en fichiers XML structurés conformes au standard de la DGI.</p>
+                        <div class="step-indicator-bar"/>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="step-card animate-up delay-3">
+                        <div class="card-border-glow"/>
+                        <div class="step-badge">Étape 02</div>
+                        <div class="step-icon-wrapper purple">
+                            <i class="fa fa-key"/>
+                        </div>
+                        <h3>Signature</h3>
+                        <p>Apposition de votre sceau électronique via certificat TunTrust pour certifier l'origine et l'intégrité.</p>
+                        <div class="step-indicator-bar"/>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="step-card animate-up delay-4">
+                        <div class="step-badge">Étape 03</div>
+                        <div class="step-icon-wrapper emerald">
+                            <i class="fa fa-send"/>
+                        </div>
+                        <h3>Transmission</h3>
+                        <p>Envoi automatisé et sécurisé vers la passerelle de la TTN pour validation finale en temps réel.</p>
+                        <div class="step-indicator-bar"/>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="step-card animate-up delay-5">
+                        <div class="step-badge">Étape 04</div>
+                        <div class="step-icon-wrapper amber">
+                            <i class="fa fa-database"/>
+                        </div>
+                        <h3>Archivage</h3>
+                        <p>Sauvegarde à valeur probante de vos factures électroniques avec accès immédiat à l'historique complet.</p>
+                        <div class="step-indicator-bar"/>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Modules Section -->
+            <section class="ei-home-modules-section animate-up delay-3">
+                <div class="section-header">
+                    <div class="section-title-wrapper">
+                        <span class="section-subtitle">Outils de Pilotage</span>
+                        <h3 class="section-main-title">Vos Tableaux de Bord Décisionnels</h3>
+                    </div>
+                </div>
+
+                <div class="ei-modules-grid">
+                    <!-- Vue Executive -->
+                    <div class="module-card card-cyan animate-up delay-3" t-on-click="openGeneralDashboard">
+                        <div class="card-glow-layer"/>
+                        <div class="module-head">
+                            <div class="icon-container">
+                                <i class="fa fa-line-chart"/>
+                            </div>
+                            <div class="hover-glow"/>
+                        </div>
+                        <h4>Vue Executive</h4>
+                        <p>Analyse de la performance globale, suivi du chiffre d'affaires et indicateurs clés.</p>
+                        <div class="module-footer">
+                            <span class="action-link">Accéder au dashboard <i class="fa fa-arrow-right"/></span>
+                        </div>
+                    </div>
+
+                    <!-- e-Facturation -->
+                    <div class="module-card card-purple animate-up delay-4" t-on-click="openEInvoiceDashboard">
+                        <div class="card-glow-layer"/>
+                        <div class="module-head">
+                            <div class="icon-container">
+                                <i class="fa fa-exchange"/>
+                            </div>
+                            <div class="hover-glow"/>
+                        </div>
+                        <h4>e-Facturation</h4>
+                        <p>Suivi de transmission TTN, taux d'approbation et contrôle des rejets techniques.</p>
+                        <div class="module-footer">
+                            <span class="action-link">Accéder au dashboard <i class="fa fa-arrow-right"/></span>
+                        </div>
+                    </div>
+
+                    <!-- Comptabilité -->
+                    <div class="module-card card-emerald animate-up delay-5" t-on-click="openAccountingDashboard">
+                        <div class="card-glow-layer"/>
+                        <div class="module-head">
+                            <div class="icon-container">
+                                <i class="fa fa-university"/>
+                            </div>
+                            <div class="hover-glow"/>
+                        </div>
+                        <h4>Comptabilité</h4>
+                        <p>Bilan comptable en temps réel, ratio de liquidité et suivi de votre trésorerie nette.</p>
+                        <div class="module-footer">
+                            <span class="action-link">Accéder au dashboard <i class="fa fa-arrow-right"/></span>
+                        </div>
+                    </div>
+
+                    <!-- Achats -->
+                    <div class="module-card card-amber animate-up delay-6" t-on-click="openPurchaseDashboard">
+                        <div class="card-glow-layer"/>
+                        <div class="module-head">
+                            <div class="icon-container">
+                                <i class="fa fa-shopping-cart"/>
+                            </div>
+                            <div class="hover-glow"/>
+                        </div>
+                        <h4>Achats</h4>
+                        <p>Analyses, budgets de dépenses, performances fournisseurs et volumes d'achats.</p>
+                        <div class="module-footer">
+                            <span class="action-link">Accéder au dashboard <i class="fa fa-arrow-right"/></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section class="ei-home-faq-section animate-up delay-4">
+                <div class="section-header">
+                    <div class="section-title-wrapper">
+                        <span class="section-subtitle">Assistance</span>
+                        <h3 class="section-main-title">Questions Fréquentes &amp; Support</h3>
+                    </div>
+                </div>
+
+                <div class="faq-grid">
+                    <div t-att-class="state.activeFaq === 1 ? 'faq-item active' : 'faq-item'" t-on-click="() => this.toggleFaq(1)">
+                        <div class="faq-q">
+                            <h5>Comment obtenir un certificat Digigo ?</h5>
+                            <span class="faq-trigger"><i class="fa fa-plus"/></span>
+                        </div>
+                        <div class="faq-a">
+                            <p>Vous devez soumettre une demande auprès de l'ANCE (TunTrust) pour commander votre certificat électronique officiel. Ce certificat est obligatoire pour signer numériquement vos factures au format XML standard.</p>
+                        </div>
+                    </div>
+
+                    <div t-att-class="state.activeFaq === 2 ? 'faq-item active' : 'faq-item'" t-on-click="() => this.toggleFaq(2)">
+                        <div class="faq-q">
+                            <h5>Que faire en cas de rejet par la TTN ?</h5>
+                            <span class="faq-trigger"><i class="fa fa-plus"/></span>
+                        </div>
+                        <div class="faq-a">
+                            <p>Accédez au <strong>Dashboard E-Facturation</strong> pour examiner le code d'erreur technique retourné par la TTN. Modifiez et corrigez les données requises sur la facture d'origine dans Odoo, puis cliquez sur "Renvoyer".</p>
+                        </div>
+                    </div>
+
+                    <div t-att-class="state.activeFaq === 3 ? 'faq-item active' : 'faq-item'" t-on-click="() => this.toggleFaq(3)">
+                        <div class="faq-q">
+                            <h5>Quels sont les délais légaux de transmission ?</h5>
+                            <span class="faq-trigger"><i class="fa fa-plus"/></span>
+                        </div>
+                        <div class="faq-a">
+                            <p>Les factures électroniques doivent être transmises à la TTN en temps réel lors de leur validation ou, au maximum, dans les délais spécifiés par la Loi de Finances tunisienne sous peine de pénalités de retard.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer Section -->
+            <footer class="ei-home-footer animate-up delay-4">
+                <div class="footer-left">
+                    <p>© 2026 Solution e-Facture Tunisie. Tous droits réservés.</p>
+                    <span class="powered-by">Propulsé par un moteur décisionnel de haute précision</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#" t-on-click="openWizard" class="footer-link-highlight"><i class="fa fa-magic"/> Assistant d'activation</a>
+                    <a href="#" class="footer-link"><i class="fa fa-book"/> Centre d'aide &amp; documentation</a>
+                </div>
+            </footer>
+        </div>
+    </t>
+</templates>
